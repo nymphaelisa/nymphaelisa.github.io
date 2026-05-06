@@ -1,55 +1,55 @@
-# Gaurav Shajepal - Professional Portfolio
+# Nympha Elisa M. Sia, RMT, MSPH - Public Health Portfolio
 
 ## Overview
-A professional portfolio website showcasing operations management, quality assurance, and systems biology research experience. Built with pure HTML, CSS, and JavaScript - no frameworks required.
+A professional portfolio website showcasing public health leadership, programme management, and policy development experience at WHO Philippines. Built with pure HTML, CSS, and JavaScript — no frameworks required.
 
 ## Features
 - 🌐 Fully responsive design (mobile & desktop)
-- ⚡ Fast loading (no external dependencies except fonts)
-- 🎨 Professional dark theme with blue accent colors
+- ⚡ Fast loading (no external dependencies except fonts & Font Awesome)
+- 🎨 WHO-inspired theme with blue/teal accent colors
 - 📱 Smooth animations and transitions
-- 🏢 Operations & production management timeline
-- 🔬 Research experience showcase
-- 📄 Resume download functionality
-- ✉️ Contact form
+- 🏥 WHO Philippines experience timeline
+- 📊 Interactive skills network graph
+- 📄 CV download functionality
+- ✉️ Contact links
 
 ## File Structure
 ```
-gaurav-portfolio/
-├── index.html          # Main HTML file
+elisa-portfolio/
+├── index.html                    # Main portfolio page
+├── resume.html                   # Full CV page (print-friendly)
 ├── css/
-│   └── style.css       # All styling
+│   └── style.css                 # All styling (WHO theme)
 ├── js/
-│   └── script.js       # Interactive functionality
-├── images/             # (your images here)
-├── My_CV.pdf           # Your resume
-└── README.md           # This file
+│   └── script.js                 # Interactive functionality
+├── images/                       # (your images here)
+├── 20251128_SIA, NEM_CV.pdf     # Original CV PDF
+└── README.md                     # This file
 ```
 
 ## How to Deploy on GitHub Pages
 
 ### Step 1: Create the Repository
 1. Go to: **https://github.com/new**
-2. Repository name: **`gauravshajepal-hash.github.io`** (exact match!)
+2. Repository name: **`chinnems.github.io`** (exact match!)
 3. Make it **Public**
 4. Check "Add README"
 5. Click **Create repository**
 
 ### Step 2: Upload Files
-
 **Option A - Web Interface (Easiest):**
 - Go to your new repository
 - Click "Add file" → "Upload files"
-- Drag all files from `gaurav-portfolio/` into the upload area
+- Drag all files from `elisa-portfolio/` into the upload area
 - Click "Commit changes"
 
 **Option B - Terminal:**
 ```bash
-cd /home/gaurav/gaurav-portfolio
+cd /home/gaurav/elisa-portfolio
 git init
-git remote add origin https://github.com/gauravshajepal-hash/gauravshajepal-hash.github.io.git
+git remote add origin https://github.com/chinnems/chinnems.github.io.git
 git add .
-git commit -m "Initial: Professional portfolio"
+git commit -m "Initial: WHO Philippines Public Health portfolio"
 git push -u origin main
 ```
 
@@ -61,67 +61,80 @@ git push -u origin main
    - Folder: **/root**
 4. Click **Save**
 5. Wait 1-2 minutes
-6. Visit: **https://gauravshajepal-hash.github.io**
+6. Visit: **https://chinnems.github.io**
 
 ## Customization
 
 ### Update Personal Information
 Edit `index.html`:
-- **Contact info** (lines 20-22) - Phone, email, location
-- **Hero section** (lines 32-48) - Title, description
-- **Experience** (lines 87-166) - All timeline items
-- **Research** (lines 170-220) - Research experience
-- **Education** (lines 230-260) - Academic background
-- **Contact form** (lines 430-445) - Update form settings
+- **Contact info** - Phone, email, location, LinkedIn, ORCID
+- **Hero section** - Title, description, typing animation
+- **Experience** - All WHO timeline items
+- **Education** - Academic background & certifications
+- **Contact** - Email, phone, LinkedIn, ORCID links
 
 ### Update Content
-- **Resume**: Replace `My_CV.pdf` with updated version
+- **Resume**: Replace `20251128_SIA, NEM_CV.pdf` with updated version
 - **Projects**: Edit `index.html` sections
-- **Skills**: Modify `css/style.css` or add/remove tags
-- **Colors**: Change CSS variables in `css/style.css` (lines 3-14)
+- **Skills**: Modify nodes/connections in `js/script.js` (skills graph)
+- **Colors**: Change CSS variables in `css/style.css` (WHO blue: `#0093d5`)
 
 ### Change Theme
 Edit `css/style.css`:
 ```css
 :root {
-    --bg-primary: #0a0f1a;              /* Background */
-    --accent-primary: #1e88e5;           /* Blue accent */
-    --accent-secondary: #00bcd4;         /* Teal accent */
+    --bg-primary: #fafbfd;              /* Background */
+    --accent-primary: #0093d5;           /* WHO Blue */
+    --accent-secondary: #00a9ce;         /* WHO Teal */
+    --who-green: #2e7d32;                /* WHO Green */
+    --who-gold: #c9a227;                 /* WHO Gold */
 }
 ```
 
 ## Sections Included
 
-1. **Hero** - Professional introduction with contact info
-2. **Experience** - Operations & quality management timeline
-3. **Research** - Systems biology & quantitative analysis
-4. **Education** - Academic background
-5. **Skills** - Competency categories
-6. **Publications** - Research papers & white papers
-7. **Contact** - Message form & contact links
+1. **Hero** - Professional introduction with WHO Philippines branding
+2. **Experience** - WHO Philippines career timeline (2021–Present)
+3. **Expertise** - Interactive skills network graph (Policy, Laboratory, Programme, Research, Technical)
+4. **Education** - MSPH (Université Paris Cité), B.S. MedTech (UST Cum Laude)
+5. **Certifications** - Harvard Business School, Applied Epi, Johns Hopkins, PRC, etc.
+6. **Publications** - Peer-reviewed research (PLOS Biology, PLOS ONE, NAR, etc.)
+7. **Contact** - Email, phone, LinkedIn, ORCID
 
-## Projects & Achievements Highlighted
+## Experience Highlights
 
-### Operations Management
-- Gate Gourmet Canada - Operations Supervisor
-- Newrest Travel Retail - Production Supervisor
-- WeCook - Kitchen Manager & Quality Control
+### WHO Philippines (2021–Present)
+- **Technical Specialist** — HIV, Viral Hepatitis, and STIs/UHC (Jan 2025–Present)
+- **Laboratory & Clinical Management Specialist** (Jan 2023–Dec 2024)
+- **Laboratory Specialist** (May 2022–Dec 2022)
+- **Consultant, HIV and COVID-19 Laboratory** (Jan 2021–Dec 2022)
 
-### Research Experience
-- Systems Biology - University of Montreal (IRIC)
-- Quantitative Analysis - Institut Pasteur
-- Microbiology - CNRS
-- Mechanobiology - Institut Curie
+### Key Achievements
+- Leads Joint Programme Review (JPR) for HIV, Viral Hepatitis, and STIs 2025
+- Leads development of National Health Sector Plan 2026-2030
+- Trained 116 Filipino medical technologists in rHIVda proficiency training
+- Managed WHO-CDC Cooperative Agreement funds ($100K–$171K per year)
+- Supported Global Fund grant — Philippines allocated $25M HIV, $136M TB, $7M Malaria
+- Published joint UNAIDS-WHO press release on Philippines HIV crisis
+
+### Education
+- **MSPH** — Université Paris Cité (Comparative Effectiveness Research)
+- **Master 1** — Learning Planet Institute (Interdisciplinary Approaches to Life Science)
+- **B.S. Medical Technology, Cum Laude** — University of Santo Tomas
 
 ### Key Skills
-- HACCP, GMP/GHP, SOP Compliance
-- Python, Image Analysis, Quantitative Methods
-- Team Leadership & Cross-functional Coordination
-- Workflow Optimization & Production Planning
+- Health Policy Development, Evidence-based Program Design
+- Strategic & Operational Planning, Project Management
+- rHIVda, MDNO, HIV Drug Resistance, Quality Laboratory Services
+- R Programming, Epidemiological Modelling, Data Analysis
+- Grants Management, Stakeholder Engagement, M&E Frameworks
 
 ### Publications
-- Developmental Cell (2024) - Co-author
-- Operational Viability White Paper
+- Journal of Medicine, UST (2022) — BCG Vaccination & COVID-19 Systematic Review
+- PLOS Biology (2020) — Ratiometric quorum sensing & antibiotic resistance
+- PLOS ONE (2021) — Fluorescence measurement comparative analysis
+- Communications Biology (2020) — Bacterial cell count estimation
+- Nucleic Acids Research (2018) — Autocatalytic RNA sets
 
 ## Browser Support
 - Chrome/Edge (latest)
@@ -129,4 +142,4 @@ Edit `css/style.css`:
 - Safari (latest)
 
 ## License
-Free to use and modify as needed. Good luck with your job search! 🚀
+Free to use and modify. Good luck with your public health career! 🌍

@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Gaurav Shajepal - Resume / CV">
-    <title>Resume - Gaurav Shajepal</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>GS</text></svg>">
+    <meta name="description" content="Nympha Elisa M. Sia, RMT, MSPH - Curriculum Vitae">
+    <title>CV - Nympha Elisa M. Sia, RMT, MSPH</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>NS</text></svg>">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .resume-page {
@@ -42,7 +42,6 @@
             gap: 0.6rem;
         }
 
-        /* LaTeX-style resume container */
         .resume-paper {
             background: #ffffff;
             max-width: 900px;
@@ -57,30 +56,35 @@
             line-height: 1.55;
         }
 
-        [data-theme="dark"] .resume-paper {
-            background: #1e293b;
-            color: #e2e8f0;
-        }
-
-        /* Header */
         .cv-header {
             text-align: center;
             margin-bottom: 1.75rem;
             padding-bottom: 1.25rem;
-            border-bottom: 2px solid #2563eb;
+            border-bottom: 2px solid var(--who-blue);
         }
 
         .cv-name {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: 2px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            color: #0f172a;
+            color: #0c2340;
+            margin-bottom: 0.3rem;
+        }
+
+        .cv-credentials {
+            font-size: 0.95rem;
+            color: var(--who-blue);
+            font-weight: 600;
             margin-bottom: 0.6rem;
         }
 
-        [data-theme="dark"] .cv-name {
-            color: #f1f5f9;
+        .cv-tagline {
+            font-size: 0.78rem;
+            color: #475569;
+            font-style: italic;
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
         }
 
         .cv-contact {
@@ -92,12 +96,8 @@
             color: #475569;
         }
 
-        [data-theme="dark"] .cv-contact {
-            color: #94a3b8;
-        }
-
         .cv-contact a {
-            color: #2563eb;
+            color: var(--who-blue);
             text-decoration: none;
         }
 
@@ -113,10 +113,9 @@
 
         .cv-contact-item i {
             font-size: 0.75rem;
-            color: #2563eb;
+            color: var(--who-blue);
         }
 
-        /* Section */
         .cv-section {
             margin-bottom: 1.5rem;
         }
@@ -126,17 +125,12 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            color: #2563eb;
+            color: var(--who-blue);
             border-bottom: 1px solid #cbd5e1;
             padding-bottom: 0.35rem;
             margin-bottom: 0.85rem;
         }
 
-        [data-theme="dark"] .cv-section-title {
-            border-bottom-color: #334155;
-        }
-
-        /* Entry */
         .cv-entry {
             margin-bottom: 1.1rem;
         }
@@ -157,11 +151,7 @@
         .cv-entry-title {
             font-weight: 700;
             font-size: 0.92rem;
-            color: #0f172a;
-        }
-
-        [data-theme="dark"] .cv-entry-title {
-            color: #f1f5f9;
+            color: #0c2340;
         }
 
         .cv-entry-date {
@@ -178,10 +168,6 @@
             margin-bottom: 0.35rem;
         }
 
-        [data-theme="dark"] .cv-entry-sub {
-            color: #94a3b8;
-        }
-
         .cv-entry ul {
             list-style: none;
             padding: 0;
@@ -195,19 +181,32 @@
             color: #334155;
         }
 
-        [data-theme="dark"] .cv-entry li {
-            color: #cbd5e1;
-        }
-
         .cv-entry li::before {
             content: '•';
             position: absolute;
             left: 0;
-            color: #2563eb;
+            color: var(--who-blue);
             font-weight: bold;
         }
 
-        /* Skills */
+        .cv-achievements {
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #e2e8f0;
+        }
+
+        .cv-achievements-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--who-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .cv-achievements li::before {
+            content: '✓';
+            color: #2e7d32;
+        }
+
         .cv-skills-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -222,24 +221,15 @@
 
         .cv-skill-label {
             font-weight: 700;
-            color: #0f172a;
+            color: #0c2340;
             min-width: 120px;
             flex-shrink: 0;
-        }
-
-        [data-theme="dark"] .cv-skill-label {
-            color: #f1f5f9;
         }
 
         .cv-skill-value {
             color: #475569;
         }
 
-        [data-theme="dark"] .cv-skill-value {
-            color: #94a3b8;
-        }
-
-        /* Publications */
         .cv-pub {
             margin-bottom: 0.6rem;
             font-size: 0.88rem;
@@ -247,11 +237,7 @@
 
         .cv-pub-title {
             font-weight: 600;
-            color: #0f172a;
-        }
-
-        [data-theme="dark"] .cv-pub-title {
-            color: #f1f5f9;
+            color: #0c2340;
         }
 
         .cv-pub-journal {
@@ -259,12 +245,8 @@
             color: #475569;
         }
 
-        [data-theme="dark"] .cv-pub-journal {
-            color: #94a3b8;
-        }
-
         .cv-pub a {
-            color: #2563eb;
+            color: var(--who-blue);
             text-decoration: none;
         }
 
@@ -272,23 +254,19 @@
             text-decoration: underline;
         }
 
-        /* Print */
         @media print {
             .navbar, .resume-toolbar, .floating-shapes, .back-to-top {
                 display: none !important;
             }
-
             .resume-page {
                 padding-top: 0;
             }
-
             .resume-paper {
                 box-shadow: none;
                 border: none;
                 padding: 1.5rem;
                 max-width: 100%;
             }
-
             body {
                 background: white;
             }
@@ -298,21 +276,17 @@
             .resume-paper {
                 padding: 2rem 1.5rem;
             }
-
             .cv-name {
-                font-size: 1.5rem;
+                font-size: 1.4rem;
             }
-
             .cv-contact {
                 flex-direction: column;
                 align-items: center;
                 gap: 0.3rem;
             }
-
             .cv-skills-grid {
                 grid-template-columns: 1fr;
             }
-
             .cv-entry-header {
                 flex-direction: column;
             }
@@ -320,20 +294,18 @@
     </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
-            <a href="index.html" class="nav-brand">Gaurav Shajepal</a>
+            <a href="index.html" class="nav-brand">Nympha Elisa M. Sia</a>
             <div class="nav-links" id="navLinks">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="index.html#experience" class="nav-link">Experience</a>
-                <a href="index.html#research" class="nav-link">Research</a>
-                <a href="index.html#projects" class="nav-link">Projects</a>
+                <a href="index.html#expertise" class="nav-link">Expertise</a>
                 <a href="index.html#education" class="nav-link">Education</a>
-                <a href="index.html#skills" class="nav-link">Skills</a>
+                <a href="index.html#publications" class="nav-link">Publications</a>
                 <a href="index.html#contact" class="nav-link">Contact</a>
                 <a href="resume.html" class="nav-link active">
-                    <i class="fas fa-file-alt"></i> Resume
+                    <i class="fas fa-file-alt"></i> CV
                 </a>
             </div>
             <div style="display:flex;align-items:center;gap:0.5rem;">
@@ -348,281 +320,594 @@
         </div>
     </nav>
 
-    <!-- Resume Section -->
     <section class="resume-page">
         <div class="container">
             <div class="resume-toolbar">
-                <h1><i class="fas fa-file-alt"></i> Resume</h1>
+                <h1><i class="fas fa-file-alt"></i> Curriculum Vitae</h1>
                 <div class="resume-actions">
                     <button onclick="window.print()" class="btn btn-secondary">
                         <i class="fas fa-print"></i> Print
                     </button>
-                    <a href="My_CV.pdf" download="Gaurav_Shajepal_CV.pdf" class="btn btn-primary">
+                    <a href="20251128_SIA, NEM_CV.pdf" download="Nympha_Elisa_Sia_CV.pdf" class="btn btn-primary">
                         <i class="fas fa-download"></i> Download PDF
                     </a>
                 </div>
             </div>
 
             <div class="resume-paper">
-                <!-- Header -->
                 <div class="cv-header">
-                    <div class="cv-name">Gaurav Shajepal</div>
+                    <div class="cv-name">Nympha Elisa M. Sia, RMT, MSPH</div>
+                    <div class="cv-credentials">Public Health | Programme Management | Policy Development | Strategic &amp; Operational Planning | Health Systems | Evidence Generation</div>
                     <div class="cv-contact">
                         <span class="cv-contact-item">
-                            <i class="fas fa-map-marker-alt"></i> Montreal, Quebec, Canada
+                            <i class="fas fa-map-marker-alt"></i> Quezon City, Philippines
                         </span>
                         <span class="cv-contact-item">
-                            <i class="fas fa-phone"></i> +1 514 560 9715
+                            <i class="fas fa-phone"></i> +63 995 015 7147
                         </span>
                         <span class="cv-contact-item">
                             <i class="fas fa-envelope"></i>
-                            <a href="mailto:gauravshajepal@gmail.com">gauravshajepal@gmail.com</a>
-                        </span>
-                        <span class="cv-contact-item">
-                            <i class="fab fa-github"></i>
-                            <a href="https://github.com/gauravshajepal-hash" target="_blank">github.com/gauravshajepal-hash</a>
+                            <a href="mailto:chin.nems@gmail.com">chin.nems@gmail.com</a>
                         </span>
                         <span class="cv-contact-item">
                             <i class="fab fa-linkedin"></i>
-                            <a href="https://linkedin.com/in/gauravshajepal" target="_blank">linkedin.com/in/gauravshajepal</a>
+                            <a href="https://www.linkedin.com/in/chinnems/" target="_blank">linkedin.com/in/chinnems</a>
+                        </span>
+                        <span class="cv-contact-item">
+                            <i class="fab fa-orcid"></i>
+                            <a href="https://orcid.org/0000-0002-1123-908X" target="_blank">orcid.org/0000-0002-1123-908X</a>
                         </span>
                     </div>
                 </div>
 
-                <!-- Professional Experience -->
+                <div class="cv-section">
+                    <div class="cv-section-title">Profile Summary</div>
+                    <p style="font-size: 0.88rem; color: #334155; line-height: 1.65;">
+                        Accomplished public health professional with 5 years of experience in guiding the implementation of public health initiatives and policy development at a national level. Strong commitment to improving access to health for underserved communities and vulnerable populations. Proven history of successfully implementing and leading complex programmes by providing strategic and operational leadership. Keen communication and interpersonal skills, which facilitate collaborative teamwork and success in engaging and structuring collaboration with policymakers at the country level, as well as leading key stakeholders, including the community.
+                    </p>
+                </div>
+
                 <div class="cv-section">
                     <div class="cv-section-title">Professional Experience</div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Operations Supervisor (Contract)</span>
-                            <span class="cv-entry-date">Oct 2025 – Dec 2025</span>
+                            <span class="cv-entry-title">Technical Specialist for HIV, Viral Hepatitis, and STIs/UHC</span>
+                            <span class="cv-entry-date">Jan 2025 – Present</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.gategroup.com/" target="_blank">Gate Gourmet Canada Inc.</a> — Montreal, QC</div>
+                        <div class="cv-entry-sub"><a href="https://www.who.int/philippines" target="_blank">WHO Country Office</a> — Communicable Diseases, Manila, Philippines</div>
                         <ul>
-                            <li>Oversaw end-to-end production and dispatch workflows for international flight catering in secure, time-critical setting</li>
-                            <li>Enforced HACCP and security protocols while ensuring SOP consistency across diverse frontline workforce</li>
-                            <li>Served as primary escalation contact for live logistics disruptions, resolving kitchen-to-aircraft discrepancies</li>
+                            <li>Provide strategic and technical leadership and advocacy in adapting global guidelines to local contexts, guiding implementation, monitoring, and evaluation of evidence-based interventions for HIV, Hepatitis, and STIs across the prevention, testing, and treatment continuum</li>
+                            <li>Design, implement, and monitor M&E frameworks; develop and review national policies and strategic plans</li>
+                            <li>Engage government, development partners, donors, civil societies, and communities</li>
+                            <li>Oversee financial planning, budgeting, resource allocation, and mobilization for HIV, Hepatitis, and STIs</li>
+                            <li>Manage procurement processes and supply chain management to ensure uninterrupted service delivery</li>
+                            <li>Address legal and regulatory issues impacting HIV, Hepatitis, and STI services</li>
+                        </ul>
+                        <div class="cv-achievements">
+                            <div class="cv-achievements-title">Key Achievements:</div>
+                            <ul>
+                                <li>Leads the Joint Programme Review (JPR) for HIV, Viral Hepatitis, and STIs in 2025</li>
+                                <li>Leads development of the National Health Sector Plan for HIV, Viral Hepatitis, and STIs 2026-2030</li>
+                                <li>Partnered with National YKP Network (NYN) Philippines for Youth Health Learning Package (YHLP) rollout</li>
+                                <li>Implemented capacity building on HIV drug resistance testing for 10 national reference laboratory staff through PHAC</li>
+                                <li>Successfully conducted WHO Three-Level Mission led by Dr. Meg Doherty, Director of Global HIV, Hepatitis, and STIs Programmes</li>
+                                <li>Published joint UNAIDS-WHO press release supporting DOH's call for urgent action on the Philippines' fastest-growing HIV surge in Asia-Pacific</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Laboratory &amp; Clinical Management Specialist for HIV, Viral Hepatitis, and STIs/UHC</span>
+                            <span class="cv-entry-date">Jan 2023 – Dec 2024</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.who.int/philippines" target="_blank">WHO Country Office</a> — Communicable Diseases, Manila, Philippines</div>
+                        <ul>
+                            <li>Provided technical support to DOH to enhance laboratory services, clinical management, and treatment for HIV, Viral Hepatitis, and STIs</li>
+                            <li>Led diagnostic integration with multi-disease diagnostic network optimization (MDNO) for HIV, TB, and HPV</li>
+                            <li>Coordinated HIV drug resistance (HIV DR) activities including capacity building and development of national action plan</li>
+                            <li>Served as country focal for WHO-Global Fund collaboration on differentiated service delivery strategic initiatives (DSD SI)</li>
+                            <li>Coordinated discussions between WPRO and SEARO countries on adopting WHO policies (Philippines, Viet Nam, Cambodia, Thailand, Myanmar)</li>
+                            <li>Managed WHO-CDC Cooperative Agreement fund ($100K Year 5 / $115K Year 1)</li>
+                            <li>Supported Global Fund grant proposal — Philippines allocated $25M HIV, $136M TB, $7M Malaria (Jan 2024 – Dec 2026)</li>
+                        </ul>
+                        <div class="cv-achievements">
+                            <div class="cv-achievements-title">Key Achievements:</div>
+                            <ul>
+                                <li>Trained 116 Filipino registered medical technologists in WHO-supported integrated rHIVda proficiency training</li>
+                                <li>Led preparation and development of the Philippine Laboratory Network Assessment for HIV, TB, and HPV</li>
+                                <li>Contributed to DOH policy amendments on TLD transition, HIV treatment hub certification, and differentiated HIV treatment guidelines</li>
+                                <li>Co-led demonstration of DSD client-led ARV refill model in selected sites</li>
+                                <li>Contributed to WHO technical document on accelerating WHO recommendations on HIV testing and treatment delivery across 18 countries</li>
+                                <li>Wrote and submitted WHO-CDC Cooperative agreement funding proposal for Y1 (2024)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Laboratory Specialist for HIV, Viral Hepatitis, and STI/UHC</span>
+                            <span class="cv-entry-date">May 2022 – Dec 2022</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.who.int/philippines" target="_blank">WHO Country Office</a> — Communicable Diseases, Manila, Philippines</div>
+                        <ul>
+                            <li>Provided technical inputs for quality laboratory services of HIV, Hepatitis, and STIs for enhancement of the laboratory service network</li>
+                            <li>Supported development of integrated approaches to UHC, including initiatives on elimination of TB, Malaria, and other diseases</li>
+                            <li>Managed WHO-CDC Cooperative Agreement fund ($167,852 Y3/2021 and $171,750 Y4/2022)</li>
+                            <li>Wrote and submitted the WHO-CDC Cooperative agreement funding proposal for Y5 (2023)</li>
                         </ul>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Production Supervisor (Contract)</span>
-                            <span class="cv-entry-date">May 2025 – Jun 2025</span>
+                            <span class="cv-entry-title">Consultant, HIV and COVID-19 Laboratory</span>
+                            <span class="cv-entry-date">Jan 2021 – Dec 2022</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.newrest.eu/" target="_blank">Newrest Travel Retail</a> — Montreal, QC</div>
+                        <div class="cv-entry-sub"><a href="https://www.who.int/philippines" target="_blank">WHO Country Office</a> — Manila, Philippines</div>
                         <ul>
-                            <li>Conducted daily specification checks for technical sheets, product weights, and cold-chain temperatures</li>
-                            <li>Managed traceability records and expiration-date controls to support audit readiness and inventory integrity</li>
-                            <li>Built weekly production plans to improve timing visibility and workflow execution</li>
+                            <li>Reviewed documentation of previous HIV testing algorithm validations and developed laboratory validation protocol for multi-test algorithms for HIV and HBsAg</li>
+                            <li>Supported implementation of the rHIVda administrative order 2019-0001 across different rHIVda sites</li>
+                            <li>Awarded by DOH HFSRB for technical expertise in establishing safe and quality molecular laboratories during COVID-19 pandemic</li>
                         </ul>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Kitchen Manager</span>
-                            <span class="cv-entry-date">Feb 2024 – Jan 2025</span>
+                            <span class="cv-entry-title">Research Associate, Neglected Tropical Disease (NTD)</span>
+                            <span class="cv-entry-date">Feb 2022 – Apr 2022</span>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Laboratory Consultant, COVID-19 Response</span>
+                            <span class="cv-entry-date">Feb 2020 – Aug 2020</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.wecookmeals.ca/" target="_blank">WeCook</a> — Montreal, QC</div>
+                        <div class="cv-entry-sub"><a href="https://www.who.int/philippines" target="_blank">WHO Country Office</a> — Manila, Philippines</div>
                         <ul>
-                            <li>Coordinated cross-department preparation workflows to improve throughput and maintain quality standards</li>
-                            <li>Supervised and coached kitchen team members while reinforcing safety practices and process discipline</li>
-                            <li>Contributed to efficiency initiatives by designing and implementing workflow optimization protocols</li>
+                            <li>Provided technical assistance to DOH for implementation of the rapid HIV diagnosis algorithm (rHIVda) policy and developed study protocol to validate diagnostic performance of new confirmatory algorithms for HIV</li>
+                            <li>Repurposed for COVID-19 response — provided technical support to DOH on COVID-19 laboratory testing strategy</li>
+                            <li>Conducted laboratory assessments nationwide with DOH-HFSRB and RITM for rapid expansion of testing capacity</li>
+                            <li>Explored and determined best testing strategies aligned with the country's health system capacity</li>
                         </ul>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Quality Control Technician</span>
-                            <span class="cv-entry-date">Mar 2023 – Feb 2024</span>
+                            <span class="cv-entry-title">iGEM Ambassador for Asia &amp; Oceania</span>
+                            <span class="cv-entry-date">Feb 2021 – Nov 2021</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.wecookmeals.ca/" target="_blank">WeCook</a> — Montreal, QC</div>
+                        <div class="cv-entry-sub"><a href="https://igem.org/" target="_blank">iGEM Foundation</a> — Asia &amp; Oceania Region</div>
                         <ul>
-                            <li>Executed twice-daily inspections, verified production records, and monitored critical control points (CCPs)</li>
-                            <li>Verified calibration and functionality of thermometers, probes, and scales to maintain measurement reliability</li>
-                            <li>Identified non-conformities and implemented corrective actions aligned with GMP and GHP requirements</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Research Experience -->
-                <div class="cv-section">
-                    <div class="cv-section-title">Research Experience</div>
-
-                    <div class="cv-entry">
-                        <div class="cv-entry-header">
-                            <span class="cv-entry-title">Graduate Research in Systems Biology</span>
-                            <span class="cv-entry-date">May 2021 – Apr 2023</span>
-                        </div>
-                        <div class="cv-entry-sub"><a href="https://iric.umontreal.ca/" target="_blank">IRIC – University of Montreal</a> — Montreal, QC</div>
-                        <ul>
-                            <li>Developed mechanobiology tools and image-analysis workflows to study cancer cell behavior in controlled environments</li>
-                            <li>Applied quantitative methods to improve experimental consistency and interpretability</li>
+                            <li>Represented and promoted iGEM and synthetic biology across Asia &amp; Oceania as a regional leader</li>
+                            <li>Connected with alumni to build a vibrant iGEM community; arranged workshops and events</li>
+                            <li>Increased visibility of synthetic biology through talks, conferences, and stakeholder meetings</li>
+                            <li>Guided and supported current iGEM teams from the region during the competition season</li>
                         </ul>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Research Intern – Quantitative Analysis</span>
-                            <span class="cv-entry-date">May 2018 – Sep 2018</span>
+                            <span class="cv-entry-title">WiSTEM Initiative Member</span>
+                            <span class="cv-entry-date">Apr 2021 – Nov 2021</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.pasteur.fr/" target="_blank">Institut Pasteur</a> — Paris, France</div>
+                        <div class="cv-entry-sub"><a href="https://igem.org/" target="_blank">iGEM Foundation</a> — Global</div>
                         <ul>
-                            <li>Built data-analysis pipeline using LORY, MorphoJ, and PCA for morphometric study of Drosophila wings</li>
-                            <li>Presented results to interdisciplinary research audiences</li>
+                            <li>Active member of WiSTEM (Women in Synthetic Biology and Engineering for a better Tomorrow) initiative focused on awareness and events</li>
                         </ul>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Research Intern – Microbiology</span>
-                            <span class="cv-entry-date">Feb 2018 – May 2018</span>
+                            <span class="cv-entry-title">Education Committee Member</span>
+                            <span class="cv-entry-date">Mar 2019 – Feb 2020</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.cnrs.fr/" target="_blank">CNRS</a> — Paris, France</div>
+                        <div class="cv-entry-sub"><a href="https://igem.org/" target="_blank">iGEM Foundation</a> — Boston, Massachusetts</div>
                         <ul>
-                            <li>Engineered fluorescent fusion proteins to investigate cellulose secretion mechanisms in bacteria</li>
-                            <li>Performed microbiology assays, fluorescence microscopy, and protein purification workflows</li>
+                            <li>Served on the iGEM Education Committee, contributing to educational initiatives and resources for the global synthetic biology community</li>
                         </ul>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Research Intern – Systems Biology</span>
+                            <span class="cv-entry-title">Student Team Leader, iGEM Paris Bettencourt 2018</span>
+                            <span class="cv-entry-date">Jul 2018 – Nov 2018</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.igem.org/Team:Paris_Bettencourt" target="_blank">INSERM U1001</a> — Paris, France</div>
+                        <ul>
+                            <li>Led team in synthetic biology project "Star Cores: Protein scaffolds for star-shaped AMPs" to fight antimicrobial resistance using the One Health approach</li>
+                            <li>Served as point of contact between team, Principal Investigator, and iGEM HQ</li>
+                            <li>Collaborated with global iGEM teams through cell-free interlab study and knowledge exchange</li>
+                        </ul>
+                        <div class="cv-achievements">
+                            <div class="cv-achievements-title">Team Achievements:</div>
+                            <ul>
+                                <li>Gold Medal Award (Overgrad Category, Therapeutics Track)</li>
+                                <li>Nominations for Best Software and Best New Composite Part</li>
+                                <li>Judges' Prize and Audiences' Prize Award</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Master 2 Intern, Epidemiology of Childhood and Adolescents Cancer (EPICEA)</span>
+                            <span class="cv-entry-date">Jan 2018 – Jun 2018</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.inserm.fr/" target="_blank">INSERM UMR1153</a> — Villejuif, France</div>
+                        <ul>
+                            <li>Ran and analyzed data sets for study on survival among children diagnosed with acute lymphoblastic leukemia in Metropolitan France from 2005 to 2011, by clinical and cytogenetic features</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Summer Intern, Systems Engineering and Evolution Dynamics (SEED)</span>
+                            <span class="cv-entry-date">Jul 2017 – Sep 2017</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.inserm.fr/" target="_blank">INSERM U1001</a> — Paris, France</div>
+                        <ul>
+                            <li>Worked with Enterococcus faecalis to study its sexual-sensory system using Systems and Synthetic Biology</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Master 1 Intern, Biochemistry Laboratory</span>
                             <span class="cv-entry-date">Feb 2017 – Jul 2017</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://curie.fr/" target="_blank">Institut Curie</a> — Paris, France</div>
+                        <div class="cv-entry-sub"><a href="https://www.espci.fr/" target="_blank">ESPCI Paris - PSL</a> — Paris, France</div>
                         <ul>
-                            <li>Developed and optimized cell enucleation protocols for mechanosensing studies</li>
-                            <li>Improved image-analysis methods for membrane blebbing characterization</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Featured Projects -->
-                <div class="cv-section">
-                    <div class="cv-section-title">Featured Projects</div>
-
-                    <div class="cv-entry">
-                        <div class="cv-entry-header">
-                            <span class="cv-entry-title"><a href="https://github.com/gauravshajepal-hash/ModelHIV-PH" target="_blank">ModelHIV-PH</a></span>
-                            <span class="cv-entry-date">In Progress</span>
-                        </div>
-                        <ul>
-                            <li>Computational model for HIV epidemic dynamics in the Philippines using epidemiological simulation frameworks</li>
-                            <li>Building tools to analyse transmission patterns, intervention impact, and policy scenarios</li>
+                            <li>Studied properties of autocatalytic RNA networks as self-reproducing systems, essential in early-stage primordial living systems</li>
                         </ul>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title"><a href="https://gauravshajepal-hash.github.io/epigraph-ph/" target="_blank">EpiGraph-PH</a></span>
-                            <span class="cv-entry-date">Completed</span>
+                            <span class="cv-entry-title">Instructor 2, School of Medical Technology</span>
+                            <span class="cv-entry-date">Jun 2016 – Sep 2016</span>
                         </div>
+                        <div class="cv-entry-sub"><a href="https://www.ceu.edu.ph/" target="_blank">Centro Escolar University</a> — Manila, Philippines</div>
                         <ul>
-                            <li>Interactive HIV epidemiological dashboard for the Philippines with visualizations of epidemic trends and regional data</li>
+                            <li>Facilitated anatomy and physiology, hematology, microbiology, and clinical chemistry classes</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Faculty Assistant, College of Medical Laboratory Science</span>
+                            <span class="cv-entry-date">Jan 2016 – May 2016</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.fatima.edu.ph/" target="_blank">Our Lady of Fatima University</a> — Quezon City, Philippines</div>
+                        <ul>
+                            <li>Facilitated hematology, microbiology, and clinical microscopy laboratory classes</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Medical Technology Extern, Central Laboratory</span>
+                            <span class="cv-entry-date">Oct 2014 – Dec 2014</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://slh.doh.gov.ph/" target="_blank">San Lazaro Hospital</a> — Manila, Philippines</div>
+                        <ul>
+                            <li>Performed routine primary and secondary clinical laboratory tests under supervision of central laboratory staff</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Medical Technology Intern, Department of Pathology</span>
+                            <span class="cv-entry-date">May 2013 – Feb 2014</span>
+                        </div>
+                        <div class="cv-entry-sub">Veterans Memorial Medical Center — Quezon City, Philippines</div>
+                        <ul>
+                            <li>Performed routine primary, secondary, and tertiary clinical laboratory tests under supervision of the department of pathology staff</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Laboratory Consultant, COVID-19 Response</span>
+                            <span class="cv-entry-date">Feb 2020 – Aug 2020</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.who.int/philippines" target="_blank">WHO Country Office</a> — Manila, Philippines</div>
+                        <ul>
+                            <li>Provided technical assistance to DOH for implementation of the rapid HIV diagnosis algorithm (rHIVda) policy and developed study protocol to validate diagnostic performance of new confirmatory algorithms for HIV</li>
+                            <li>Repurposed for COVID-19 response — provided technical support to DOH on COVID-19 laboratory testing strategy</li>
+                            <li>Conducted laboratory assessments nationwide with DOH-HFSRB and RITM for rapid expansion of testing capacity</li>
+                            <li>Explored and determined best testing strategies aligned with the country's health system capacity</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">iGEM Ambassador for Asia &amp; Oceania</span>
+                            <span class="cv-entry-date">Feb 2021 – Nov 2021</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://igem.org/" target="_blank">iGEM Foundation</a> — Asia &amp; Oceania Region</div>
+                        <ul>
+                            <li>Represented and promoted iGEM and synthetic biology across Asia &amp; Oceania as a regional leader</li>
+                            <li>Connected with alumni to build a vibrant iGEM community; arranged workshops and events</li>
+                            <li>Increased visibility of synthetic biology through talks, conferences, and stakeholder meetings</li>
+                            <li>Guided and supported current iGEM teams from the region during the competition season</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">WiSTEM Initiative Member</span>
+                            <span class="cv-entry-date">Apr 2021 – Nov 2021</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://igem.org/" target="_blank">iGEM Foundation</a> — Global</div>
+                        <ul>
+                            <li>Active member of WiSTEM (Women in Synthetic Biology and Engineering for a better Tomorrow) initiative focused on awareness and events</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Education Committee Member</span>
+                            <span class="cv-entry-date">Mar 2019 – Feb 2020</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://igem.org/" target="_blank">iGEM Foundation</a> — Boston, Massachusetts</div>
+                        <ul>
+                            <li>Served on the iGEM Education Committee, contributing to educational initiatives and resources for the global synthetic biology community</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Student Team Leader, iGEM Paris Bettencourt 2018</span>
+                            <span class="cv-entry-date">Jul 2018 – Nov 2018</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.igem.org/Team:Paris_Bettencourt" target="_blank">INSERM U1001</a> — Paris, France</div>
+                        <ul>
+                            <li>Led team in synthetic biology project "Star Cores: Protein scaffolds for star-shaped AMPs" to fight antimicrobial resistance using the One Health approach</li>
+                            <li>Served as point of contact between team, Principal Investigator, and iGEM HQ</li>
+                            <li>Collaborated with global iGEM teams through cell-free interlab study and knowledge exchange</li>
+                        </ul>
+                        <div class="cv-achievements">
+                            <div class="cv-achievements-title">Team Achievements:</div>
+                            <ul>
+                                <li>Gold Medal Award (Overgrad Category, Therapeutics Track)</li>
+                                <li>Nominations for Best Software and Best New Composite Part</li>
+                                <li>Judges' Prize and Audiences' Prize Award</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Master 2 Intern, Epidemiology of Childhood and Adolescents Cancer (EPICEA)</span>
+                            <span class="cv-entry-date">Jan 2018 – Jun 2018</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.inserm.fr/" target="_blank">INSERM UMR1153</a> — Villejuif, France</div>
+                        <ul>
+                            <li>Ran and analyzed data sets for study on survival among children diagnosed with acute lymphoblastic leukemia in Metropolitan France from 2005 to 2011, by clinical and cytogenetic features</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Summer Intern, Systems Engineering and Evolution Dynamics (SEED)</span>
+                            <span class="cv-entry-date">Jul 2017 – Sep 2017</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.inserm.fr/" target="_blank">INSERM U1001</a> — Paris, France</div>
+                        <ul>
+                            <li>Worked with Enterococcus faecalis to study its sexual-sensory system using Systems and Synthetic Biology</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Master 1 Intern, Biochemistry Laboratory</span>
+                            <span class="cv-entry-date">Feb 2017 – Jul 2017</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.espci.fr/" target="_blank">ESPCI Paris - PSL</a> — Paris, France</div>
+                        <ul>
+                            <li>Studied properties of autocatalytic RNA networks as self-reproducing systems, essential in early-stage primordial living systems</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Instructor 2, School of Medical Technology</span>
+                            <span class="cv-entry-date">Jun 2016 – Sep 2016</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.ceu.edu.ph/" target="_blank">Centro Escolar University</a> — Manila, Philippines</div>
+                        <ul>
+                            <li>Facilitated anatomy and physiology, hematology, microbiology, and clinical chemistry classes</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Faculty Assistant, College of Medical Laboratory Science</span>
+                            <span class="cv-entry-date">Jan 2016 – May 2016</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://www.fatima.edu.ph/" target="_blank">Our Lady of Fatima University</a> — Quezon City, Philippines</div>
+                        <ul>
+                            <li>Facilitated hematology, microbiology, and clinical microscopy laboratory classes</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Medical Technology Extern, Central Laboratory</span>
+                            <span class="cv-entry-date">Oct 2014 – Dec 2014</span>
+                        </div>
+                        <div class="cv-entry-sub"><a href="https://slh.doh.gov.ph/" target="_blank">San Lazaro Hospital</a> — Manila, Philippines</div>
+                        <ul>
+                            <li>Performed routine primary and secondary clinical laboratory tests under supervision of central laboratory staff</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-entry">
+                        <div class="cv-entry-header">
+                            <span class="cv-entry-title">Medical Technology Intern, Department of Pathology</span>
+                            <span class="cv-entry-date">May 2013 – Feb 2014</span>
+                        </div>
+                        <div class="cv-entry-sub">Veterans Memorial Medical Center — Quezon City, Philippines</div>
+                        <ul>
+                            <li>Performed routine primary, secondary, and tertiary clinical laboratory tests under supervision of the department of pathology staff</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- Education -->
                 <div class="cv-section">
                     <div class="cv-section-title">Education</div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Graduate Research in Systems Biology</span>
+                            <span class="cv-entry-title">Master of Science in Public Health (MSPH)</span>
                             <span class="cv-entry-date">2021 – 2023</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.umontreal.ca/" target="_blank">University of Montreal</a> (IRIC) — Montreal, Canada</div>
-                        <ul><li>Doctoral-level coursework (non-degree). Advanced training in systems biology and quantitative methods.</li></ul>
+                        <div class="cv-entry-sub"><a href="https://u-paris.fr/" target="_blank">Université Paris Cité</a> — Comparative Effectiveness Research | Paris, France</div>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">Post-Graduate Specialization in NLP & Data Science</span>
-                            <span class="cv-entry-date">2019</span>
+                            <span class="cv-entry-title">Master 1: Interdisciplinary Approaches to Life Science (AIV)</span>
+                            <span class="cv-entry-date">2016 – 2017</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.univ-lorraine.fr/" target="_blank">University of Lorraine</a> / Institute of Digital Sciences — France</div>
-                        <ul><li>Non-degree coursework focusing on natural language processing and data science methodologies.</li></ul>
+                        <div class="cv-entry-sub"><a href="https://www.learningplanetinstitute.org/" target="_blank">Learning Planet Institute</a> | Paris, France</div>
                     </div>
 
                     <div class="cv-entry">
                         <div class="cv-entry-header">
-                            <span class="cv-entry-title">M.Sc. Interdisciplinary Approaches to Life Sciences</span>
-                            <span class="cv-entry-date">2016 – 2018</span>
-                        </div>
-                        <div class="cv-entry-sub"><a href="https://www.learningplanetinstitute.org/" target="_blank">Learning Planet Institute</a> (University of Paris) — Paris, France</div>
-                        <ul><li>Two-year specialization program focusing on interdisciplinary research approaches.</li></ul>
-                    </div>
-
-                    <div class="cv-entry">
-                        <div class="cv-entry-header">
-                            <span class="cv-entry-title">B.Tech. in Biotechnology Engineering</span>
+                            <span class="cv-entry-title">B.S. Medical Technology — Cum Laude</span>
                             <span class="cv-entry-date">2010 – 2014</span>
                         </div>
-                        <div class="cv-entry-sub"><a href="https://www.nitj.ac.in/" target="_blank">NIT Jalandhar</a> — Jalandhar, India</div>
-                        <ul><li>Bachelor's degree in biotechnology with focus on engineering principles and biological systems.</li></ul>
+                        <div class="cv-entry-sub"><a href="https://ust.edu.ph/" target="_blank">University of Santo Tomas</a> — Manila, Philippines</div>
                     </div>
                 </div>
 
-                <!-- Core Competencies -->
+                <div class="cv-section">
+                    <div class="cv-section-title">Licenses, Certifications &amp; Training</div>
+                    <ul>
+                        <li>Value-based Health Care Delivery Intensive Seminar — Harvard Business School, Boston, MA (May 2025)</li>
+                        <li>Integrated rHIVda Proficiency Training — NRL-SLH / STI/AIDS Cooperative Central Laboratory (June 2024)</li>
+                        <li>Introduction to R for Applied Epidemiology — Applied Epi (December 2023)</li>
+                        <li>Diagnostic Network Optimization (DNO) — FIND / FutureLearn (April 2023)</li>
+                        <li>Infectious Disease Transmission Models for Decision-Makers — Johns Hopkins University / Coursera (November 2022)</li>
+                        <li>Biosafety, Biosecurity, and Biorisk Management — RITM BRMO, Manila (February 2022)</li>
+                        <li>Infection Prevention and Control (IPC) for Novel Coronavirus (COVID-19) — WHO OpenWHO (2020)</li>
+                        <li>UN Course on Prevention of Harassment, Sexual Harassment, and Abuse of Authority — UN System Staff College</li>
+                        <li>Welcome to WHO — World Health Organization</li>
+                        <li>Science Communication — STEAM Summer School, Msida, Malta (July 2018)</li>
+                        <li>Chair of Innovation Management and Healthcare Performance — Université Paris Cité (May 2018)</li>
+                        <li>Registered Medical Technologist — Professional Regulation Commission (December 2014)</li>
+                    </ul>
+                </div>
+
+                <div class="cv-section">
+                    <div class="cv-section-title">Honors &amp; Awards</div>
+                    <ul>
+                        <li>Cum Laude — University of Santo Tomas, B.S. Medical Technology</li>
+                        <li>Gold Medal Award (Overgrad Category, Therapeutics Track) — iGEM Paris Bettencourt 2018</li>
+                        <li>Judges' Prize and Audiences' Prize Award — iGEM Paris Bettencourt 2018</li>
+                        <li>International Grant Recipient — Research studies in France (2016–2018)</li>
+                        <li>San Martin (Internal) Scholarship — University of Santo Tomas</li>
+                    </ul>
+                </div>
+
                 <div class="cv-section">
                     <div class="cv-section-title">Core Competencies</div>
                     <div class="cv-skills-grid">
                         <div class="cv-skill-row">
-                            <span class="cv-skill-label">Operations:</span>
-                            <span class="cv-skill-value">Supervision, Workflow Optimization, Production Planning, SOP Compliance</span>
+                            <span class="cv-skill-label">Policy:</span>
+                            <span class="cv-skill-value">Health Policy Development, Evidence-based Program Design, Strategic &amp; Operational Planning</span>
                         </div>
                         <div class="cv-skill-row">
-                            <span class="cv-skill-label">Quality:</span>
-                            <span class="cv-skill-value">HACCP, GMP/GHP, Traceability, Corrective Actions</span>
+                            <span class="cv-skill-label">Programme:</span>
+                            <span class="cv-skill-value">Project Management, M&amp;E Frameworks, Grants Management, Stakeholder Engagement</span>
                         </div>
                         <div class="cv-skill-row">
-                            <span class="cv-skill-label">Leadership:</span>
-                            <span class="cv-skill-value">Team Coaching, Cross-functional Coordination, Escalation Management</span>
+                            <span class="cv-skill-label">Laboratory:</span>
+                            <span class="cv-skill-value">rHIVda, MDNO, HIV DR, Quality Laboratory Services, Proficiency Training</span>
                         </div>
                         <div class="cv-skill-row">
                             <span class="cv-skill-label">Technical:</span>
-                            <span class="cv-skill-value">Python, Image Analysis, Quantitative Analysis, Statistical Methods</span>
+                            <span class="cv-skill-value">R Programming, Epidemiological Modelling, Data Analysis, Statistical Methods</span>
                         </div>
                         <div class="cv-skill-row">
-                            <span class="cv-skill-label">Research:</span>
-                            <span class="cv-skill-value">Systems Biology, Mechanobiology, Experimental Design, Data Analysis</span>
+                            <span class="cv-skill-label">Healthcare:</span>
+                            <span class="cv-skill-value">Healthcare Financing, Healthcare Management, Activity Based Costing</span>
                         </div>
                         <div class="cv-skill-row">
                             <span class="cv-skill-label">Languages:</span>
-                            <span class="cv-skill-value">English (Fluent), French (Beginner), Hindi (Native)</span>
+                            <span class="cv-skill-value">Filipino (Native/Bilingual), English (Native/Bilingual), French (Elementary)</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Certifications -->
                 <div class="cv-section">
-                    <div class="cv-section-title">Certifications</div>
-                    <div class="cv-entry">
-                        <ul>
-                            <li>Lean Six Sigma</li>
-                            <li>Equities Fundamentals</li>
-                        </ul>
+                    <div class="cv-section-title">Honors &amp; Awards</div>
+                    <ul>
+                        <li>Cum Laude — University of Santo Tomas, B.S. Medical Technology</li>
+                        <li>Gold Medal Award (Overgrad Category, Therapeutics Track) — iGEM Paris Bettencourt 2018</li>
+                        <li>Judges' Prize and Audiences' Prize Award — iGEM Paris Bettencourt 2018</li>
+                        <li>International Grant Recipient — Research studies in France (2016–2018)</li>
+                        <li>San Martin (Internal) Scholarship — University of Santo Tomas</li>
+                    </ul>
+                </div>
+
+                <div class="cv-section">
+                    <div class="cv-section-title">Core Competencies</div>
+                    <div class="cv-skills-grid">
+                        <div class="cv-skill-row">
+                            <span class="cv-skill-label">Policy:</span>
+                            <span class="cv-skill-value">Health Policy Development, Evidence-based Program Design, Strategic &amp; Operational Planning</span>
+                        </div>
+                        <div class="cv-skill-row">
+                            <span class="cv-skill-label">Programme:</span>
+                            <span class="cv-skill-value">Project Management, M&amp;E Frameworks, Grants Management, Stakeholder Engagement</span>
+                        </div>
+                        <div class="cv-skill-row">
+                            <span class="cv-skill-label">Laboratory:</span>
+                            <span class="cv-skill-value">rHIVda, MDNO, HIV DR, Quality Laboratory Services, Proficiency Training</span>
+                        </div>
+                        <div class="cv-skill-row">
+                            <span class="cv-skill-label">Technical:</span>
+                            <span class="cv-skill-value">R Programming, Epidemiological Modelling, Data Analysis, Statistical Methods</span>
+                        </div>
+                        <div class="cv-skill-row">
+                            <span class="cv-skill-label">Healthcare:</span>
+                            <span class="cv-skill-value">Healthcare Financing, Healthcare Management, Activity Based Costing</span>
+                        </div>
+                        <div class="cv-skill-row">
+                            <span class="cv-skill-label">Languages:</span>
+                            <span class="cv-skill-value">Filipino (Native/Bilingual), English (Native/Bilingual), French (Elementary)</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Publications -->
                 <div class="cv-section">
                     <div class="cv-section-title">Publications</div>
 
                     <div class="cv-pub">
-                        <span class="cv-pub-title">Rigidity percolation and active advection synergize in the actomyosin cortex to drive amoeboid cell motility.</span>
-                        <span class="cv-pub-journal"> Developmental Cell (2024).</span>
-                        Co-author.
-                        <a href="https://doi.org/10.1016/j.devcel.2024.06.023" target="_blank">doi.org/10.1016/j.devcel.2024.06.023</a>
+                        <span class="cv-pub-title">Obnial, J.C., Suzuki, M., Escuadra, C.J., Austria, J.T., Ponce, M.J.M., Sia, N.E., et al. (2022). Effectiveness of Bacille Calmette-Guerin Vaccination Policies in Reducing Infection and Severity of COVID-19: a Systematic Review Protocol.</span>
+                        <span class="cv-pub-journal"> Journal of Medicine, UST, 6(1), 823-829.</span>
+                        <a href="https://doi.org/10.35460/2546-1621.2021-0142" target="_blank">doi.org/10.35460/2546-1621.2021-0142</a>
                     </div>
 
                     <div class="cv-pub">
-                        <span class="cv-pub-title">Operational Viability of an Integrated Hot Kitchen at Lufa Farms.</span>
-                        <span class="cv-pub-journal"> White Paper (2023).</span>
-                        Independent study. Zenodo record available.
+                        <span class="cv-pub-title">Beal J, Baldwin GS, Farny NG, Gershater M, Haddock-Angelli T, et al. (2021). Comparative analysis of three studies measuring fluorescence from engineered bacterial genetic constructs.</span>
+                        <span class="cv-pub-journal"> PLOS ONE 16(6): e0252263.</span>
+                        <a href="https://doi.org/10.1371/journal.pone.0252263" target="_blank">doi.org/10.1371/journal.pone.0252263</a>
+                    </div>
+
+                    <div class="cv-pub">
+                        <span class="cv-pub-title">Banderas A, Carcano A, Sia E, Li S, Lindner AB (2020). Ratiometric quorum sensing governs the trade-off between bacterial vertical and horizontal antibiotic resistance propagation.</span>
+                        <span class="cv-pub-journal"> PLoS Biol 18(8): e3000814.</span>
+                        <a href="https://doi.org/10.1371/journal.pbio.3000814" target="_blank">doi.org/10.1371/journal.pbio.3000814</a>
+                    </div>
+
+                    <div class="cv-pub">
+                        <span class="cv-pub-title">Beal, J., Farny, N.G., Haddock-Angelli, T. et al. (2020). Robust estimation of bacterial cell count from optical density.</span>
+                        <span class="cv-pub-journal"> Commun Biol 3, 512.</span>
+                        <a href="https://doi.org/10.1038/s42003-020-01127-5" target="_blank">doi.org/10.1038/s42003-020-01127-5</a>
                     </div>
                 </div>
             </div>
@@ -630,7 +915,6 @@
     </section>
 
     <script>
-        // Theme Toggle
         const themeToggle = document.getElementById('themeToggle');
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const savedTheme = localStorage.getItem('theme');
@@ -650,7 +934,6 @@
             });
         }
 
-        // Mobile Menu
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
 

@@ -281,11 +281,11 @@ projectCards.forEach(card => {
 
 // Typing Animation
 const typingTexts = [
-    'Systems Biology & Production Management',
-    'Operations & Quality Control',
-    'Epidemiological Modelling',
-    'Data Analysis & Research',
-    'Workflow Optimization'
+    'Health Policy Development & Evidence Generation',
+    'HIV, Viral Hepatitis & STI Programme Management',
+    'Multi-Disease Diagnostic Network Optimization',
+    'Strategic & Operational Planning for UHC',
+    'Stakeholder Engagement & Grants Management'
 ];
 let typingIndex = 0;
 let charIndex = 0;
@@ -323,213 +323,423 @@ typeText();
 
 // ==================== SKILLS NETWORK GRAPH ====================
 function initSkillsGraph() {
-        const canvas = document.getElementById('skillsGraph');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-    
-        const dpr = window.devicePixelRatio || 1;
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        ctx.scale(dpr, dpr);
-        canvas.style.width = rect.width + 'px';
-        canvas.style.height = rect.height + 'px';
+    const canvas = document.getElementById('skillsGraph');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
 
-        const categories = {
-            operations: { color: '#2563eb', bg: 'rgba(37,99,235,0.08)', label: 'Operations' },
-            quality: { color: '#059669', bg: 'rgba(5,150,105,0.08)', label: 'Quality' },
-            leadership: { color: '#7c3aed', bg: 'rgba(124,58,237,0.08)', label: 'Leadership' },
-            technical: { color: '#d97706', bg: 'rgba(217,119,6,0.08)', label: 'Technical' },
-            research: { color: '#dc2626', bg: 'rgba(220,38,38,0.08)', label: 'Research' }
-        };
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
 
-        const pillH = 28, pillR = 14, pillPad = 14, fontSize = 12;
-        const cx = rect.width / 2, cy = rect.height / 2;
+    const categories = {
+        policy: { color: '#0093d5', light: '#e8f4fd', gradient: ['#0093d5', '#00b4d8'], label: 'Policy & Strategy', icon: 'fa-landmark' },
+        laboratory: { color: '#00a9ce', light: '#e6f7fa', gradient: ['#00a9ce', '#48cae4'], label: 'Laboratory & Diagnostics', icon: 'fa-flask-vial' },
+        programme: { color: '#2e7d32', light: '#e8f5e9', gradient: ['#2e7d32', '#66bb6a'], label: 'Programme Management', icon: 'fa-diagram-project' },
+        research: { color: '#c9a227', light: '#fdf6e3', gradient: ['#c9a227', '#e6c35c'], label: 'Research & Evidence', icon: 'fa-microscope' },
+        technical: { color: '#e53935', light: '#ffebee', gradient: ['#e53935', '#ef5350'], label: 'Technical Skills', icon: 'fa-code' }
+    };
 
-        const nodes = [
-            { id: 'production', label: 'Production Supervision', category: 'operations', x: cx - 300, y: cy - 100 },
-            { id: 'workflow', label: 'Workflow Optimization', category: 'operations', x: cx - 280, y: cy + 30 },
-            { id: 'sop', label: 'SOP Compliance', category: 'operations', x: cx - 330, y: cy + 140 },
-            { id: 'planning', label: 'Production Planning', category: 'operations', x: cx - 230, y: cy + 190 },
-            { id: 'haccp', label: 'HACCP', category: 'quality', x: cx + 90, y: cy - 200 },
-            { id: 'gmp', label: 'GMP / GHP', category: 'quality', x: cx + 230, y: cy - 130 },
-            { id: 'traceability', label: 'Traceability', category: 'quality', x: cx + 110, y: cy - 290 },
-            { id: 'documentation', label: 'Documentation', category: 'quality', x: cx + 240, y: cy - 230 },
-            { id: 'team', label: 'Team Development', category: 'leadership', x: cx - 130, y: cy + 260 },
-            { id: 'stakeholder', label: 'Stakeholder Comm.', category: 'leadership', x: cx + 90, y: cy + 280 },
-            { id: 'coaching', label: 'Coaching', category: 'leadership', x: cx - 250, y: cy + 250 },
-            { id: 'python', label: 'Python', category: 'technical', x: cx + 310, y: cy + 60 },
-            { id: 'data', label: 'Data Analysis', category: 'technical', x: cx + 230, y: cy + 160 },
-            { id: 'statistics', label: 'Statistical Methods', category: 'technical', x: cx + 370, y: cy + 0 },
-            { id: 'sql', label: 'SQL', category: 'technical', x: cx + 370, y: cy + 130 },
-            { id: 'biology', label: 'Systems Biology', category: 'research', x: cx - 70, y: cy - 250 },
-            { id: 'imaging', label: 'Image Processing', category: 'research', x: cx + 170, y: cy - 330 },
-            { id: 'quantitative', label: 'Quantitative Analysis', category: 'research', x: cx - 170, y: cy - 280 },
-            { id: 'experimental', label: 'Experimental Design', category: 'research', x: cx - 50, y: cy - 360 }
-        ];
+    const pillH = 32, pillR = 16, pillPadX = 16, pillPadY = 8, fontSize = 11.5;
+    const cx = rect.width / 2, cy = rect.height / 2;
 
-        ctx.font = '600 ' + fontSize + 'px Inter, sans-serif';
-        nodes.forEach(function(n) { n.pw = ctx.measureText(n.label).width + pillPad * 2; });
+    const nodes = [
+        { id: 'policy_dev', label: 'Health Policy Development', category: 'policy', x: cx - 280, y: cy - 120 },
+        { id: 'strategic', label: 'Strategic Planning', category: 'policy', x: cx - 260, y: cy + 20 },
+        { id: 'evidence', label: 'Evidence Generation', category: 'policy', x: cx - 310, y: cy + 130 },
+        { id: 'operational', label: 'Operational Planning', category: 'policy', x: cx - 210, y: cy + 180 },
+        { id: 'rhivda', label: 'rHIVda', category: 'laboratory', x: cx + 100, y: cy - 200 },
+        { id: 'mdno', label: 'MDNO', category: 'laboratory', x: cx + 240, y: cy - 140 },
+        { id: 'hiv_dr', label: 'HIV Drug Resistance', category: 'laboratory', x: cx + 120, y: cy - 290 },
+        { id: 'quality_lab', label: 'Quality Lab Services', category: 'laboratory', x: cx + 260, y: cy - 240 },
+        { id: 'grants', label: 'Grants Management', category: 'programme', x: cx - 120, y: cy + 250 },
+        { id: 'stakeholder', label: 'Stakeholder Engagement', category: 'programme', x: cx + 100, y: cy + 270 },
+        { id: 'me', label: 'M&E Frameworks', category: 'programme', x: cx - 240, y: cy + 240 },
+        { id: 'r_prog', label: 'R Programming', category: 'technical', x: cx + 320, y: cy + 50 },
+        { id: 'data_analysis', label: 'Data Analysis', category: 'technical', x: cx + 240, y: cy + 150 },
+        { id: 'modelling', label: 'Epidemiological Modelling', category: 'technical', x: cx + 380, y: cy - 10 },
+        { id: 'procurement', label: 'Procurement & Supply Chain', category: 'programme', x: cx + 380, y: cy + 120 },
+        { id: 'uhc', label: 'Universal Health Coverage', category: 'research', x: cx - 60, y: cy - 250 },
+        { id: 'dsd', label: 'Differentiated Service Delivery', category: 'research', x: cx + 180, y: cy - 330 },
+        { id: 'capacity', label: 'Capacity Building', category: 'research', x: cx - 160, y: cy - 280 },
+        { id: 'global_fund', label: 'Global Fund Coordination', category: 'research', x: cx - 40, y: cy - 360 }
+    ];
 
-        var connections = [
-            { from: 'production', to: 'workflow', strength: 0.9 }, { from: 'production', to: 'sop', strength: 0.8 },
-            { from: 'production', to: 'planning', strength: 0.85 }, { from: 'workflow', to: 'planning', strength: 0.7 },
-            { from: 'haccp', to: 'gmp', strength: 0.9 }, { from: 'haccp', to: 'traceability', strength: 0.8 },
-            { from: 'gmp', to: 'documentation', strength: 0.7 }, { from: 'traceability', to: 'documentation', strength: 0.75 },
-            { from: 'team', to: 'coaching', strength: 0.85 }, { from: 'team', to: 'stakeholder', strength: 0.7 },
-            { from: 'python', to: 'data', strength: 0.9 }, { from: 'python', to: 'statistics', strength: 0.8 },
-            { from: 'data', to: 'statistics', strength: 0.85 }, { from: 'python', to: 'sql', strength: 0.7 },
-            { from: 'biology', to: 'quantitative', strength: 0.85 }, { from: 'biology', to: 'imaging', strength: 0.8 },
-            { from: 'quantitative', to: 'experimental', strength: 0.9 }, { from: 'imaging', to: 'quantitative', strength: 0.7 },
-            { from: 'production', to: 'team', strength: 0.6 }, { from: 'workflow', to: 'data', strength: 0.5 },
-            { from: 'sop', to: 'documentation', strength: 0.7 }, { from: 'haccp', to: 'sop', strength: 0.6 },
-            { from: 'data', to: 'quantitative', strength: 0.8 }, { from: 'statistics', to: 'quantitative', strength: 0.85 },
-            { from: 'python', to: 'biology', strength: 0.5 }, { from: 'stakeholder', to: 'documentation', strength: 0.4 },
-            { from: 'team', to: 'production', strength: 0.6 }, { from: 'experimental', to: 'data', strength: 0.7 }
-        ];
+    ctx.font = '600 ' + fontSize + 'px Inter, sans-serif';
+    nodes.forEach(function(n) { n.pw = ctx.measureText(n.label).width + pillPadX * 2; });
 
-        var draggedNode = null, mouseX = 0, mouseY = 0, animId = null;
-        nodes.forEach(function(n) { n.vx = 0; n.vy = 0; });
+    var connections = [
+        { from: 'policy_dev', to: 'strategic', strength: 0.9 }, { from: 'policy_dev', to: 'evidence', strength: 0.8 },
+        { from: 'policy_dev', to: 'operational', strength: 0.85 }, { from: 'strategic', to: 'operational', strength: 0.7 },
+        { from: 'rhivda', to: 'mdno', strength: 0.9 }, { from: 'rhivda', to: 'hiv_dr', strength: 0.8 },
+        { from: 'mdno', to: 'quality_lab', strength: 0.7 }, { from: 'hiv_dr', to: 'quality_lab', strength: 0.75 },
+        { from: 'grants', to: 'me', strength: 0.85 }, { from: 'grants', to: 'stakeholder', strength: 0.7 },
+        { from: 'r_prog', to: 'data_analysis', strength: 0.9 }, { from: 'r_prog', to: 'modelling', strength: 0.8 },
+        { from: 'data_analysis', to: 'modelling', strength: 0.85 }, { from: 'r_prog', to: 'procurement', strength: 0.3 },
+        { from: 'uhc', to: 'capacity', strength: 0.85 }, { from: 'uhc', to: 'dsd', strength: 0.8 },
+        { from: 'capacity', to: 'global_fund', strength: 0.9 }, { from: 'dsd', to: 'capacity', strength: 0.7 },
+        { from: 'policy_dev', to: 'grants', strength: 0.6 }, { from: 'strategic', to: 'data_analysis', strength: 0.5 },
+        { from: 'evidence', to: 'quality_lab', strength: 0.7 }, { from: 'rhivda', to: 'evidence', strength: 0.6 },
+        { from: 'data_analysis', to: 'capacity', strength: 0.8 }, { from: 'modelling', to: 'capacity', strength: 0.85 },
+        { from: 'r_prog', to: 'uhc', strength: 0.5 }, { from: 'stakeholder', to: 'quality_lab', strength: 0.4 },
+        { from: 'grants', to: 'policy_dev', strength: 0.6 }, { from: 'global_fund', to: 'data_analysis', strength: 0.7 }
+    ];
 
-        function applyForces() {
-            var rep = 6000, att = 0.006, damp = 0.85, cg = 0.001;
-            for (var i = 0; i < nodes.length; i++) {
-                for (var j = i + 1; j < nodes.length; j++) {
-                    var dx = nodes[j].x - nodes[i].x, dy = nodes[j].y - nodes[i].y;
-                    var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-                    var force = rep / (dist * dist);
-                    var fx = (dx / dist) * force, fy = (dy / dist) * force;
-                    if (nodes[i] !== draggedNode) { nodes[i].vx -= fx; nodes[i].vy -= fy; }
-                    if (nodes[j] !== draggedNode) { nodes[j].vx += fx; nodes[j].vy += fy; }
-                }
+    var draggedNode = null, mouseX = 0, mouseY = 0, hoveredNode = null, animId = null;
+    var time = 0;
+    nodes.forEach(function(n) { n.vx = 0; n.vy = 0; n.scale = 1; n.targetScale = 1; });
+
+    // Particles flowing along connections
+    var particles = [];
+    connections.forEach(function(conn) {
+        for (var p = 0; p < 2; p++) {
+            particles.push({ conn: conn, t: Math.random(), speed: 0.002 + Math.random() * 0.003, size: 1.5 + Math.random() });
+        }
+    });
+
+    function applyForces() {
+        var rep = 8000, att = 0.004, damp = 0.88, cg = 0.0008;
+        // Category attraction - pull same-category nodes closer
+        var catCenter = {};
+        Object.keys(categories).forEach(function(cat) { catCenter[cat] = { x: 0, y: 0, count: 0 }; });
+        nodes.forEach(function(n) { catCenter[n.category].x += n.x; catCenter[n.category].y += n.y; catCenter[n.category].count++; });
+        Object.keys(catCenter).forEach(function(cat) {
+            if (catCenter[cat].count > 0) {
+                catCenter[cat].x /= catCenter[cat].count;
+                catCenter[cat].y /= catCenter[cat].count;
             }
-            connections.forEach(function(conn) {
-                var f = nodes.find(function(n) { return n.id === conn.from; });
-                var t = nodes.find(function(n) { return n.id === conn.to; });
-                if (!f || !t) return;
-                var dx = t.x - f.x, dy = t.y - f.y;
+        });
+
+        for (var i = 0; i < nodes.length; i++) {
+            for (var j = i + 1; j < nodes.length; j++) {
+                var dx = nodes[j].x - nodes[i].x, dy = nodes[j].y - nodes[i].y;
                 var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-                var force = dist * att * conn.strength;
+                var force = rep / (dist * dist);
                 var fx = (dx / dist) * force, fy = (dy / dist) * force;
-                if (f !== draggedNode) { f.vx += fx; f.vy += fy; }
-                if (t !== draggedNode) { t.vx -= fx; t.vy -= fy; }
-            });
-            nodes.forEach(function(n) {
-                if (n === draggedNode) return;
-                n.vx += (cx - n.x) * cg;
-                n.vy += (cy - n.y) * cg;
-                n.vx *= damp; n.vy *= damp;
-                n.x += n.vx; n.y += n.vy;
-                var m = 50;
-                n.x = Math.max(m + n.pw/2, Math.min(rect.width - m - n.pw/2, n.x));
-                n.y = Math.max(m + pillH, Math.min(rect.height - m, n.y));
-            });
+                if (nodes[i] !== draggedNode) { nodes[i].vx -= fx; nodes[i].vy -= fy; }
+                if (nodes[j] !== draggedNode) { nodes[j].vx += fx; nodes[j].vy += fy; }
+            }
         }
-
-        function drawPill(n, hovered) {
-            var cat = categories[n.category];
-            var w = n.pw, h = pillH, r = pillR;
-            var x = n.x - w/2, y = n.y - h/2;
-            ctx.save();
-            ctx.shadowColor = 'rgba(0,0,0,0.06)';
-            ctx.shadowBlur = hovered ? 10 : 3;
-            ctx.shadowOffsetY = 1;
-            ctx.beginPath();
-            ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-            ctx.lineTo(x + w, y + h - r);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-            ctx.lineTo(x + r, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-            ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
-            ctx.closePath();
-            ctx.fillStyle = hovered ? cat.color : cat.bg;
-            ctx.fill();
-            ctx.strokeStyle = hovered ? cat.color : cat.color + '30';
-            ctx.lineWidth = hovered ? 2 : 1;
-            ctx.stroke();
-            ctx.shadowColor = 'transparent';
-            ctx.fillStyle = hovered ? '#ffffff' : cat.color;
-            ctx.font = '600 ' + fontSize + 'px Inter, sans-serif';
-            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(n.label, n.x, n.y);
-            ctx.restore();
-        }
-
-        function isOverNode(n, mx, my) {
-            return Math.abs(mx - n.x) < n.pw/2 + 6 && Math.abs(my - n.y) < pillH/2 + 6;
-        }
-
-        function draw() {
-            ctx.clearRect(0, 0, rect.width, rect.height);
-            connections.forEach(function(conn) {
-                var f = nodes.find(function(n) { return n.id === conn.from; });
-                var t = nodes.find(function(n) { return n.id === conn.to; });
-                if (!f || !t) return;
-                ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(t.x, t.y);
-                ctx.strokeStyle = 'rgba(148,163,184,0.22)';
-                ctx.lineWidth = Math.max(0.5, conn.strength * 1.2);
-                ctx.stroke();
-            });
-            nodes.forEach(function(n) { drawPill(n, isOverNode(n, mouseX, mouseY)); });
-        }
-
-        function animate() {
-            applyForces(); draw();
-            animId = requestAnimationFrame(animate);
-        }
-
-        var tooltip = document.createElement('div');
-        tooltip.className = 'skill-tooltip';
-        canvas.parentElement.appendChild(tooltip);
-
-        canvas.addEventListener('mousemove', function(e) {
-            var r = canvas.getBoundingClientRect();
-            mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
-            if (draggedNode) { draggedNode.x = mouseX; draggedNode.y = mouseY; draggedNode.vx = 0; draggedNode.vy = 0; }
-            var hovered = nodes.find(function(n) { return isOverNode(n, mouseX, mouseY); });
-            if (hovered) {
-                var cat = categories[hovered.category];
-                tooltip.innerHTML = '<div class="tooltip-category">' + cat.label + '</div><h4>' + hovered.label + '</h4>';
-                tooltip.style.left = (mouseX + 15) + 'px'; tooltip.style.top = (mouseY - 10) + 'px';
-                tooltip.classList.add('visible'); canvas.style.cursor = 'pointer';
-            } else { tooltip.classList.remove('visible'); canvas.style.cursor = 'grab'; }
+        connections.forEach(function(conn) {
+            var f = nodes.find(function(n) { return n.id === conn.from; });
+            var t = nodes.find(function(n) { return n.id === conn.to; });
+            if (!f || !t) return;
+            var dx = t.x - f.x, dy = t.y - f.y;
+            var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            var force = dist * att * conn.strength;
+            var fx = (dx / dist) * force, fy = (dy / dist) * force;
+            if (f !== draggedNode) { f.vx += fx; f.vy += fy; }
+            if (t !== draggedNode) { t.vx -= fx; t.vy -= fy; }
         });
-
-        canvas.addEventListener('mousedown', function(e) {
-            var r = canvas.getBoundingClientRect();
-            mouseX = e.clientX - r.left; mouseY = e.clientY - r.top;
-            draggedNode = nodes.find(function(n) { return isOverNode(n, mouseX, mouseY); }) || null;
-            if (draggedNode) canvas.style.cursor = 'grabbing';
-        });
-
-        canvas.addEventListener('mouseup', function() { draggedNode = null; canvas.style.cursor = 'grab'; });
-        canvas.addEventListener('mouseleave', function() { draggedNode = null; tooltip.classList.remove('visible'); });
-
-        canvas.addEventListener('touchstart', function(e) {
-            e.preventDefault();
-            var r = canvas.getBoundingClientRect(), t = e.touches[0];
-            mouseX = t.clientX - r.left; mouseY = t.clientY - r.top;
-            draggedNode = nodes.find(function(n) { return isOverNode(n, mouseX, mouseY); }) || null;
-        });
-        canvas.addEventListener('touchmove', function(e) {
-            e.preventDefault(); if (!draggedNode) return;
-            var r = canvas.getBoundingClientRect(), t = e.touches[0];
-            mouseX = t.clientX - r.left; mouseY = t.clientY - r.top;
-            draggedNode.x = mouseX; draggedNode.y = mouseY; draggedNode.vx = 0; draggedNode.vy = 0;
-        });
-        canvas.addEventListener('touchend', function() { draggedNode = null; });
-
-        animate();
-
-        window.addEventListener('resize', function() {
-            var newRect = canvas.getBoundingClientRect();
-            canvas.width = newRect.width * dpr; canvas.height = newRect.height * dpr;
-            ctx.scale(dpr, dpr);
-            canvas.style.width = newRect.width + 'px'; canvas.style.height = newRect.height + 'px';
+        nodes.forEach(function(n) {
+            if (n === draggedNode) return;
+            // Center gravity
+            n.vx += (cx - n.x) * cg;
+            n.vy += (cy - n.y) * cg;
+            // Category cluster gravity
+            var cc = catCenter[n.category];
+            n.vx += (cc.x - n.x) * 0.003;
+            n.vy += (cc.y - n.y) * 0.003;
+            n.vx *= damp; n.vy *= damp;
+            n.x += n.vx; n.y += n.vy;
+            var m = 60;
+            n.x = Math.max(m + n.pw/2, Math.min(rect.width - m - n.pw/2, n.x));
+            n.y = Math.max(m + pillH/2, Math.min(rect.height - m - pillH/2, n.y));
         });
     }
 
-    // Initialize skills graph when DOM is ready
-    document.addEventListener('DOMContentLoaded', initSkillsGraph);
+    function drawBackground() {
+        // Subtle dot grid
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,147,213,0.03)';
+        var spacing = 30;
+        for (var x = 0; x < rect.width; x += spacing) {
+            for (var y = 0; y < rect.height; y += spacing) {
+                ctx.beginPath();
+                ctx.arc(x, y, 0.8, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        ctx.restore();
+
+        // Category cluster glow zones
+        var catCenter = {};
+        Object.keys(categories).forEach(function(cat) { catCenter[cat] = { x: 0, y: 0, count: 0 }; });
+        nodes.forEach(function(n) { catCenter[n.category].x += n.x; catCenter[n.category].y += n.y; catCenter[n.category].count++; });
+        Object.keys(catCenter).forEach(function(cat) {
+            if (catCenter[cat].count > 0) {
+                catCenter[cat].x /= catCenter[cat].count;
+                catCenter[cat].y /= catCenter[cat].count;
+            }
+            var c = categories[cat];
+            var grad = ctx.createRadialGradient(catCenter[cat].x, catCenter[cat].y, 0, catCenter[cat].x, catCenter[cat].y, 180);
+            grad.addColorStop(0, c.color + '08');
+            grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, rect.width, rect.height);
+        });
+    }
+
+    function drawConnection(f, t, conn, isHighlighted) {
+        var mx = (f.x + t.x) / 2;
+        var my = (f.y + t.y) / 2;
+        var dx = t.x - f.x, dy = t.y - f.y;
+        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        // Perpendicular offset for curve
+        var offset = Math.min(dist * 0.15, 30);
+        var cpx = mx + (-dy / dist) * offset;
+        var cpy = my + (dx / dist) * offset;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(f.x, f.y);
+        ctx.quadraticCurveTo(cpx, cpy, t.x, t.y);
+
+        if (isHighlighted) {
+            var cat1 = categories[f.category], cat2 = categories[t.category];
+            var grad = ctx.createLinearGradient(f.x, f.y, t.x, t.y);
+            grad.addColorStop(0, cat1.color + '80');
+            grad.addColorStop(1, cat2.color + '80');
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = Math.max(1.5, conn.strength * 2.5);
+            ctx.shadowColor = cat1.color + '40';
+            ctx.shadowBlur = 8;
+        } else {
+            ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+            ctx.lineWidth = Math.max(0.8, conn.strength * 1.5);
+        }
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawParticles() {
+        particles.forEach(function(p) {
+            p.t += p.speed;
+            if (p.t > 1) p.t -= 1;
+            var f = nodes.find(function(n) { return n.id === p.conn.from; });
+            var t = nodes.find(function(n) { return n.id === p.conn.to; });
+            if (!f || !t) return;
+            var mx = (f.x + t.x) / 2, my = (f.y + t.y) / 2;
+            var dx = t.x - f.x, dy = t.y - f.y;
+            var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            var offset = Math.min(dist * 0.15, 30);
+            var cpx = mx + (-dy / dist) * offset;
+            var cpy = my + (dx / dist) * offset;
+            // Quadratic bezier point
+            var tt = p.t, u = 1 - tt;
+            var px = u * u * f.x + 2 * u * tt * cpx + tt * tt * t.x;
+            var py = u * u * f.y + 2 * u * tt * cpy + tt * tt * t.y;
+
+            var cat = categories[f.category];
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = cat.color + '60';
+            ctx.shadowColor = cat.color + '40';
+            ctx.shadowBlur = 6;
+            ctx.fill();
+            ctx.restore();
+        });
+    }
+
+    function drawPill(n, hovered) {
+        var cat = categories[n.category];
+        var s = n.scale;
+        var w = n.pw * s, h = pillH * s, r = pillR * s;
+        var x = n.x - w/2, y = n.y - h/2;
+
+        ctx.save();
+        ctx.translate(n.x, n.y);
+        ctx.scale(s, s);
+        ctx.translate(-n.x, -n.y);
+
+        // Shadow
+        ctx.shadowColor = hovered ? cat.color + '50' : 'rgba(0,0,0,0.08)';
+        ctx.shadowBlur = hovered ? 16 : 6;
+        ctx.shadowOffsetY = hovered ? 3 : 1;
+
+        // Pill shape
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+
+        // Fill with gradient
+        if (hovered) {
+            var grad = ctx.createLinearGradient(x, y, x + w, y + h);
+            grad.addColorStop(0, cat.gradient[0]);
+            grad.addColorStop(1, cat.gradient[1]);
+            ctx.fillStyle = grad;
+        } else {
+            var grad = ctx.createLinearGradient(x, y, x + w, y + h);
+            grad.addColorStop(0, cat.light);
+            grad.addColorStop(1, '#ffffff');
+            ctx.fillStyle = grad;
+        }
+        ctx.fill();
+
+        // Border
+        ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = hovered ? cat.gradient[1] : cat.color + '25';
+        ctx.lineWidth = hovered ? 2 : 1;
+        ctx.stroke();
+
+        // Text
+        ctx.fillStyle = hovered ? '#ffffff' : cat.color;
+        ctx.font = '600 ' + fontSize + 'px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.label, n.x, n.y);
+
+        ctx.restore();
+    }
+
+    function isOverNode(n, mx, my) {
+        return Math.abs(mx - n.x) < n.pw/2 + 8 && Math.abs(my - n.y) < pillH/2 + 8;
+    }
+
+    function draw() {
+        time++;
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        drawBackground();
+
+        // Find highlighted connections
+        var highlightedIds = new Set();
+        if (hoveredNode) {
+            highlightedIds.add(hoveredNode.id);
+            connections.forEach(function(conn) {
+                if (conn.from === hoveredNode.id) highlightedIds.add(conn.to);
+                if (conn.to === hoveredNode.id) highlightedIds.add(conn.from);
+            });
+        }
+
+        // Draw connections
+        connections.forEach(function(conn) {
+            var f = nodes.find(function(n) { return n.id === conn.from; });
+            var t = nodes.find(function(n) { return n.id === conn.to; });
+            if (!f || !t) return;
+            var isHL = hoveredNode && (conn.from === hoveredNode.id || conn.to === hoveredNode.id);
+            drawConnection(f, t, conn, isHL);
+        });
+
+        drawParticles();
+
+        // Draw nodes (non-hovered first, hovered on top)
+        nodes.forEach(function(n) {
+            n.targetScale = (n === hoveredNode) ? 1.08 : 1;
+            n.scale += (n.targetScale - n.scale) * 0.15;
+        });
+        nodes.filter(function(n) { return n !== hoveredNode; }).forEach(function(n) { drawPill(n, false); });
+        if (hoveredNode) drawPill(hoveredNode, true);
+
+        // Dim non-connected nodes when hovering
+        if (hoveredNode) {
+            nodes.forEach(function(n) {
+                if (n !== hoveredNode && !highlightedIds.has(n.id)) {
+                    // Already drawn above, skip
+                }
+            });
+        }
+    }
+
+    function animate() {
+        applyForces();
+        draw();
+        animId = requestAnimationFrame(animate);
+    }
+
+    var tooltip = document.createElement('div');
+    tooltip.className = 'skill-tooltip';
+    canvas.parentElement.appendChild(tooltip);
+
+    canvas.addEventListener('mousemove', function(e) {
+        var r = canvas.getBoundingClientRect();
+        mouseX = e.clientX - r.left;
+        mouseY = e.clientY - r.top;
+        if (draggedNode) {
+            draggedNode.x = mouseX;
+            draggedNode.y = mouseY;
+            draggedNode.vx = 0;
+            draggedNode.vy = 0;
+        }
+        var found = null;
+        for (var i = nodes.length - 1; i >= 0; i--) {
+            if (isOverNode(nodes[i], mouseX, mouseY)) { found = nodes[i]; break; }
+        }
+        hoveredNode = found;
+        if (hoveredNode) {
+            var cat = categories[hoveredNode.category];
+            tooltip.innerHTML = '<div class="tooltip-category" style="color:' + cat.color + '">' + cat.label + '</div><h4>' + hoveredNode.label + '</h4>';
+            tooltip.style.left = (mouseX + 20) + 'px';
+            tooltip.style.top = (mouseY - 15) + 'px';
+            tooltip.classList.add('visible');
+            canvas.style.cursor = 'pointer';
+        } else {
+            tooltip.classList.remove('visible');
+            canvas.style.cursor = 'grab';
+        }
+    });
+
+    canvas.addEventListener('mousedown', function(e) {
+        var r = canvas.getBoundingClientRect();
+        mouseX = e.clientX - r.left;
+        mouseY = e.clientY - r.top;
+        draggedNode = null;
+        for (var i = nodes.length - 1; i >= 0; i--) {
+            if (isOverNode(nodes[i], mouseX, mouseY)) { draggedNode = nodes[i]; break; }
+        }
+        if (draggedNode) canvas.style.cursor = 'grabbing';
+    });
+
+    canvas.addEventListener('mouseup', function() { draggedNode = null; canvas.style.cursor = 'grab'; });
+    canvas.addEventListener('mouseleave', function() { draggedNode = null; hoveredNode = null; tooltip.classList.remove('visible'); });
+
+    canvas.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        var r = canvas.getBoundingClientRect(), t = e.touches[0];
+        mouseX = t.clientX - r.left;
+        mouseY = t.clientY - r.top;
+        draggedNode = null;
+        for (var i = nodes.length - 1; i >= 0; i--) {
+            if (isOverNode(nodes[i], mouseX, mouseY)) { draggedNode = nodes[i]; break; }
+        }
+    });
+    canvas.addEventListener('touchmove', function(e) {
+        e.preventDefault();
+        if (!draggedNode) return;
+        var r = canvas.getBoundingClientRect(), t = e.touches[0];
+        mouseX = t.clientX - r.left;
+        mouseY = t.clientY - r.top;
+        draggedNode.x = mouseX;
+        draggedNode.y = mouseY;
+        draggedNode.vx = 0;
+        draggedNode.vy = 0;
+    });
+    canvas.addEventListener('touchend', function() { draggedNode = null; });
+
+    animate();
+
+    window.addEventListener('resize', function() {
+        var newRect = canvas.getBoundingClientRect();
+        canvas.width = newRect.width * dpr;
+        canvas.height = newRect.height * dpr;
+        ctx.scale(dpr, dpr);
+        canvas.style.width = newRect.width + 'px';
+        canvas.style.height = newRect.height + 'px';
+    });
+}
+
+// Initialize skills graph when DOM is ready
+document.addEventListener('DOMContentLoaded', initSkillsGraph);
 
